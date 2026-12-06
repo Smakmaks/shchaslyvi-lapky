@@ -1,0 +1,70 @@
+--- wp-pager.original.js	2026-12-06 14:49:20.354349208 +0000
++++ wp-pager.js	2026-12-06 14:49:35.991343223 +0000
+@@ -82,6 +82,14 @@
+ 		// of causing one redundant re-fetch/re-render on every page load.
+ 		lastQueryKey = new URLSearchParams({ page: pageFromUrl(), per_page: cfg.perPage, ...collectFilters() }).toString();
+ 
++		// SlimSelect dispatches synthetic "change" events when it re-syncs its
++		// widget (on some devices, e.g. iOS Safari, while a page request is in
++		// flight). Only a real change of filter/sort values may reset to page 1;
++		// otherwise such an event aborts the requested page or reloads page 1.
++		const filtersKey = f => new URLSearchParams(f).toString();
++		let lastFiltersKey = filtersKey(collectFilters());
++		let activeFiltersKey = null;
++
+ 		function applyFiltersFromUrl() {
+ 			const params = new URLSearchParams(window.location.search);
+ 			filterEl?.querySelectorAll('select, input[type="checkbox"], input[type="hidden"]').forEach(el => {
+@@ -127,6 +135,7 @@
+ 					activeController.abort();
+ 					activeController = null;
+ 					activeQueryKey = null;
++					activeFiltersKey = null;
+ 					if (key !== 'catalog') section.classList.remove('is-page-changing');
+ 					section.removeAttribute('aria-busy');
+ 				}
+@@ -139,6 +148,7 @@
+ 			let timedOut = false;
+ 			activeController = controller;
+ 			activeQueryKey = queryKey;
++			activeFiltersKey = filtersKey(f);
+ 			if (key !== 'catalog') section.classList.add('is-page-changing');
+ 			section.setAttribute('aria-busy', 'true');
+ 			const timeout = window.setTimeout(() => {
+@@ -166,6 +176,7 @@
+ 				anchor?.scrollIntoView({ behavior: "auto", block: 'start' });
+ 				document.dispatchEvent(new Event("pager:updated"));
+ 				lastQueryKey = queryKey;
++				lastFiltersKey = filtersKey(f);
+ 			} catch (err) {
+ 				if (requestId !== latestRequestId || (err.name === 'AbortError' && !timedOut)) return;
+ 				console.error('[Pager]', err);
+@@ -178,6 +189,7 @@
+ 				if (requestId === latestRequestId) {
+ 					activeController = null;
+ 					activeQueryKey = null;
++					activeFiltersKey = null;
+ 					if (key !== 'catalog') section.classList.remove('is-page-changing');
+ 					section.removeAttribute('aria-busy');
+ 				}
+@@ -233,12 +245,14 @@
+ 			});
+ 		});
+ 
+-		if (filterEl) filterEl.addEventListener('change', () => {
+-			if (!restoringControls) goToPage(1);
+-		});
+-		if (sortEl) sortEl.addEventListener('change', () => {
+-			if (!restoringControls) goToPage(1);
+-		});
++		function onControlsChange() {
++			if (restoringControls) return;
++			if (filtersKey(collectFilters()) === (activeFiltersKey ?? lastFiltersKey)) return;
++			goToPage(1);
++		}
++
++		if (filterEl) filterEl.addEventListener('change', onControlsChange);
++		if (sortEl) sortEl.addEventListener('change', onControlsChange);
+ 
+ 		window.addEventListener('popstate', e => {
+ 			if (e.state?.pager !== key) return;
