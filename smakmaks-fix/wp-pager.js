@@ -42,11 +42,21 @@ const Pager = (() => {
 		// into setData() every ~100 ms, continuously repainting the control.
 		// PageSpeed can execute this non-module bundle before main.js creates
 		// SlimSelect, while DOMContentLoaded still runs after deferred modules.
+		// The same applies to the filter selects. Their dropdowns (the category
+		// list is long and searchable) also always open downwards: in "auto"
+		// mode SlimSelect re-measures every 500 ms and on scroll, so the list
+		// jumped above/below the field while typing or scrolling.
+		const filterSelects = filterEl ? [...filterEl.querySelectorAll('select')] : [];
 		const stabilizeSortWidget = () => {
 			if (sortEl?.slim?.select) sortEl.slim.select.onOptionsChange = null;
+			filterSelects.forEach(el => {
+				if (!el.slim?.select) return;
+				el.slim.select.onOptionsChange = null;
+				el.slim.settings.openPosition = 'down';
+			});
 		};
 		stabilizeSortWidget();
-		if (sortEl && !sortEl.slim && document.readyState === 'loading') {
+		if ((sortEl || filterSelects.length) && document.readyState === 'loading') {
 			document.addEventListener('DOMContentLoaded', stabilizeSortWidget, { once: true });
 		}
 
