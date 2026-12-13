@@ -105,7 +105,7 @@
   .btn-tg-nav:hover{background:var(--lime2)}
   .burger-btn{display:none;flex-direction:column;gap:5px;background:none;border:1px solid var(--border2);border-radius:8px;padding:8px;cursor:pointer}
   .burger-btn span{display:block;width:18px;height:2px;background:var(--fg);border-radius:1px}
-  .mobile-menu{position:fixed;inset:64px 0 0;background:var(--bg);z-index:99;padding:20px 16px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border)}
+  .mobile-menu{position:fixed;top:64px;left:0;right:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;background:var(--bg);z-index:99;padding:20px 16px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border)}
   .mobile-menu[hidden]{display:none}
   .mobile-menu__link{font-size:16px;color:var(--fg2);padding:12px 16px;border-radius:8px;transition:background .15s}
   .mobile-menu__link:hover{background:var(--bg3);color:var(--fg)}
@@ -316,6 +316,13 @@
     .review-card{min-width:100%}
     .social-grid{grid-template-columns:repeat(2,1fr)}
   }
+  @media(max-width:480px){
+    .header-inner{gap:12px}
+    .header-right{gap:6px}
+    .header-right .btn-tg-nav{padding:9px 11px}
+    .btn-tg-nav__text{display:none}
+    .burger-btn{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  }
   /* ── CART BUTTON ── */
   .cart-btn{position:relative;background:none;border:none;cursor:pointer;color:var(--fg);padding:8px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:.15s;min-width:44px;min-height:44px}
   .cart-btn:hover{color:var(--lime);background:var(--bg3)}
@@ -385,7 +392,7 @@
         </button>
         <a href="#" id="header-tg-btn" class="btn-tg-nav" aria-label="Написати в Telegram">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.15.668-.543.83-1.1.517l-3.033-2.234-1.463 1.41c-.162.162-.297.297-.608.297l.216-3.072 5.593-5.052c.243-.216-.054-.336-.378-.12L7.093 14.82l-2.993-.935c-.65-.203-.663-.65.135-.963l11.684-4.502c.54-.199 1.011.127.843.828z"/></svg>
-          Замовити
+          <span class="btn-tg-nav__text">Замовити</span>
         </a>
         <button class="cart-btn" id="cart-btn" aria-label="Кошик">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
@@ -792,7 +799,7 @@
 
   <script src="config.js?v=5"></script>
   <script src="cart.js?v=1"></script>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 
   <script>
   /* ── ТЕМА ── */
@@ -828,17 +835,7 @@
     }
   })();
 
-  /* ── BURGER MENU ── */
-  const burgerBtn = document.getElementById('burger-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  burgerBtn.addEventListener('click', () => {
-    const open = mobileMenu.hasAttribute('hidden');
-    if (open) { mobileMenu.removeAttribute('hidden'); burgerBtn.setAttribute('aria-expanded','true'); }
-    else { mobileMenu.setAttribute('hidden',''); burgerBtn.setAttribute('aria-expanded','false'); }
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    mobileMenu.setAttribute('hidden',''); burgerBtn.setAttribute('aria-expanded','false');
-  }));
+  /* Бургер-меню обробляється в script.js (тут був дубль, що одразу закривав меню) */
 
   /* ── SCROLL ANIMATIONS ── */
   const observer = new IntersectionObserver((entries) => {
