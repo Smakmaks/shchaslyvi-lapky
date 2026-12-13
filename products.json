@@ -23050,22 +23050,9 @@
     "unit": 1
   },
   {
-    "id": "66523944",
-    "sku": "DCLO-083-005",
-    "name": "Кофта флісова Moncheri Columbia L",
-    "category": "Під реалізацію",
-    "price": 800,
-    "currency": "грн",
-    "description": "",
-    "stock": 0,
-    "availability": "preorder",
-    "image": "images/product-placeholder.jpg",
-    "unit": 1
-  },
-  {
     "id": "66523926",
     "sku": "DCLO-083-003",
-    "name": "Кофта флісова Moncheri Columbia L",
+    "name": "Кофта флісова Moncheri Columbia L коричнева",
     "category": "Під реалізацію",
     "price": 800,
     "currency": "грн",
@@ -23073,12 +23060,19 @@
     "stock": 0,
     "availability": "preorder",
     "image": "images/product-placeholder.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Під реалізацію|size|кофта флісова moncheri columbia коричнева",
+    "size": "L",
+    "baseName": "Кофта флісова Moncheri Columbia коричнева",
+    "sizeOrder": 1,
+    "colorGroup": "Під реалізацію|color|кофта флісова moncheri columbia",
+    "color": "Коричнева",
+    "colorBaseName": "Кофта флісова Moncheri Columbia"
   },
   {
-    "id": "66523934",
-    "sku": "DCLO-083-004",
-    "name": "Кофта флісова Moncheri Columbia M",
+    "id": "66523944",
+    "sku": "DCLO-083-005",
+    "name": "Кофта флісова Moncheri Columbia L сіра",
     "category": "Під реалізацію",
     "price": 800,
     "currency": "грн",
@@ -23086,12 +23080,19 @@
     "stock": 0,
     "availability": "preorder",
     "image": "images/product-placeholder.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Під реалізацію|size|кофта флісова moncheri columbia сіра",
+    "size": "L",
+    "baseName": "Кофта флісова Moncheri Columbia сіра",
+    "sizeOrder": 1,
+    "colorGroup": "Під реалізацію|color|кофта флісова moncheri columbia",
+    "color": "Сіра",
+    "colorBaseName": "Кофта флісова Moncheri Columbia"
   },
   {
     "id": "66523910",
     "sku": "DCLO-083-002",
-    "name": "Кофта флісова Moncheri Columbia M",
+    "name": "Кофта флісова Moncheri Columbia M коричнева",
     "category": "Під реалізацію",
     "price": 800,
     "currency": "грн",
@@ -23099,7 +23100,34 @@
     "stock": 0,
     "availability": "preorder",
     "image": "images/product-placeholder.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Під реалізацію|size|кофта флісова moncheri columbia коричнева",
+    "size": "M",
+    "baseName": "Кофта флісова Moncheri Columbia коричнева",
+    "sizeOrder": 0,
+    "colorGroup": "Під реалізацію|color|кофта флісова moncheri columbia",
+    "color": "Коричнева",
+    "colorBaseName": "Кофта флісова Moncheri Columbia"
+  },
+  {
+    "id": "66523934",
+    "sku": "DCLO-083-004",
+    "name": "Кофта флісова Moncheri Columbia M сіра",
+    "category": "Під реалізацію",
+    "price": 800,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
+    "unit": 1,
+    "group": "Під реалізацію|size|кофта флісова moncheri columbia сіра",
+    "size": "M",
+    "baseName": "Кофта флісова Moncheri Columbia сіра",
+    "sizeOrder": 0,
+    "colorGroup": "Під реалізацію|color|кофта флісова moncheri columbia",
+    "color": "Сіра",
+    "colorBaseName": "Кофта флісова Moncheri Columbia"
   },
   {
     "id": "66523886",
@@ -37862,7 +37890,7 @@
   {
     "id": "68531473",
     "sku": "29379",
-    "name": "Шлея м'яка AiryVest ONE, розмір XS1 фіолетовий4823089308623",
+    "name": "Шлея м'яка AiryVest ONE, розмір XS1 фіолетовий",
     "category": "Амуніція",
     "price": 225,
     "currency": "грн",
@@ -37960,6 +37988,19 @@
     "colorBaseName": "Шлея м'яка AiryVest ONE"
   },
   {
+    "id": "63725513",
+    "sku": "29391",
+    "name": "Шлея мяка AiryVest ONE,розмір XS3 чорний",
+    "category": "Амуніція",
+    "price": 285,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/6472c40377224507b3ce205b71b979cb_default.jpg",
+    "unit": 1
+  },
+  {
     "id": "68531490",
     "sku": "29404",
     "name": "Шлея м'яка AiryVest ONE, розмір XS4 помаранчевий",
@@ -38018,19 +38059,6 @@
     "colorGroup": "Амуніція|color|шлея м'яка airyvest one",
     "color": "Фіолетовий",
     "colorBaseName": "Шлея м'яка AiryVest ONE"
-  },
-  {
-    "id": "63725513",
-    "sku": "29391",
-    "name": "Шлея мяка AiryVest,розмір XS3 чорний",
-    "category": "Амуніція",
-    "price": 285,
-    "currency": "грн",
-    "description": "",
-    "stock": 0,
-    "availability": "preorder",
-    "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/6472c40377224507b3ce205b71b979cb_default.jpg",
-    "unit": 1
   },
   {
     "id": "63725952",
