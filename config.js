@@ -9,8 +9,8 @@ var SHOP_CONFIG = {
   // Сервер для кабінетів клієнта й менеджера (Supabase). Порожньо — кабінет працює
   // лише в браузері клієнта. Як заповнити: docs/SETUP-SUPABASE.md
   backend: {
-    supabaseUrl: "",       // https://xxxxxxxx.supabase.co
-    supabaseAnonKey: ""    // Project Settings → API → anon / publishable key (він публічний, це безпечно)
+    supabaseUrl: "https://wlrdgzlwntpeovwuragh.supabase.co",
+    supabaseAnonKey: "sb_publishable_J0pHyOkD3foCtf67buQnRA_YUNZbiCP"   // publishable key — публічний, це безпечно
   },
 
   // Знижка на автодоставку (підписку) корму, у відсотках
