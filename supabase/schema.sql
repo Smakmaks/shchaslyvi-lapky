@@ -463,7 +463,13 @@ drop policy if exists events_staff on public.events;
 create policy notes_staff  on public.staff_notes for all to authenticated using (public.is_staff()) with check (public.is_staff());
 create policy events_staff on public.events      for all to authenticated using (public.is_staff()) with check (public.is_staff());
 
+-- ping() — легкий запит, який щодня робить GitHub Actions,
+-- щоб безкоштовний проєкт Supabase не ставав на паузу. Даних не розкриває.
+create or replace function public.ping() returns text
+language sql stable as $$ select 'ok'::text $$;
+
 grant usage on schema public to anon, authenticated;
+grant execute on function public.ping() to anon, authenticated;
 grant select, insert, update, delete on all tables in schema public to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
 grant execute on function public.whoami() to authenticated;
