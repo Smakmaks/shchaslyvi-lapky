@@ -224,7 +224,7 @@ function colorDot(label) {
   return dot;
 }
 
-const KIND_LABEL = { size: 'Розмір', weight: 'Вага', volume: "Об'єм", length: 'Довжина', count: 'Кількість' };
+const KIND_LABEL = { size: 'Розмір', weight: 'Вага', volume: "Об'єм", length: 'Довжина', count: 'Кількість', petweight: 'Вага тварини', dose: 'Дозування' };
 const kindOf = node => (node.group || '').split('|')[1];
 
 // ─── Рендер картки товару ─────────────────────────────

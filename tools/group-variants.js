@@ -50,25 +50,35 @@ function tidy(s) {
 }
 
 function normalizeKey(s) {
-  return s.toLowerCase().replace(/\s+/g, ' ').trim();
+  return s
+    .toLowerCase()
+    .replace(/\s*(["«»“”„])\s*/g, '$1') // "Альпаки "L і "Альпаки"S — одна модель
+    .replace(/[’ʼ`]/g, "'")                // мʼяка = м'яка
+    .replace(/,/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 // ─── Тип 1: розмір одягу та амуніції ──────────────────────────────────────────
 
 const SIZE = '(?:XXS|XS-S|M-L|XS|2XL|3XL|4XL|XXL|XL|S|M|L|М)'; // остання М — кирилична
 const SIZE_RE = new RegExp(
-  `(?:(?:розмір|р\\.)\\s*)?(?<![${ALNUM}'’ʼ])(${SIZE})(?:\\s?(\\d{2}(?:[.,]\\d)?)(?:\\s?см)?)?(?![${ALNUM}])`,
+  `(?:(?:розмір|р\\.)\\s*)?(?<![${ALNUM}'’ʼ])(${SIZE})(\\d)?(?:\\s?(\\d{2}(?:[.,]\\d)?)(?![\\d.,]|\\s?[-–]\\s?\\d)(?:\\s?см)?)?(?![${ALNUM}])`,
   'gu'
 );
+// Взуття: "розмір 1", "р. 3"
+const NUM_SIZE_RE = /(?<![A-Za-zА-Яа-яІіЇїЄєҐґ])(?:розмір|р\.)\s*(\d{1,2})(?![\d.,]|\s?[-–xх×*]\s?\d)/giu;
 const RANK = ['XXS', 'XS', 'XS-S', 'S', 'M', 'M-L', 'L', 'XL', 'XXL', '2XL', '3XL', '4XL'];
 
 function sizeSortValue(label) {
-  const m = String(label).match(/^([A-Z0-9-]*?)(?:\s(\d+(?:\.\d)?))?$/);
+  label = String(label);
+  if (/^\d+$/.test(label)) return parseFloat(label) - 1000;
+  const m = label.match(/^([A-Z0-9-]*?)(\d)?(?:\s(\d+(?:\.\d)?))?$/);
   const letters = m ? m[1] : label;
-  const num = m && m[2] ? parseFloat(m[2]) : 0;
+  const sub = m && m[2] ? parseInt(m[2], 10) * 100 : 0; // S1 < S2 < S3
+  const num = m && m[3] ? parseFloat(m[3]) : 0;
   const rank = RANK.indexOf(letters);
-  if (rank === -1 && /^\d+$/.test(letters)) return parseFloat(letters) - 1000;
-  return (rank === -1 ? 99 : rank) * 1000 + num;
+  return (rank === -1 ? 99 : rank) * 1000 + sub + num;
 }
 
 function splitSize(product) {
@@ -81,11 +91,17 @@ function splitSize(product) {
     return { base: tidy(name.slice(0, -skuMatch[2].length)), label: skuMatch[2] };
   }
 
+  const nums = [...name.matchAll(NUM_SIZE_RE)];
+  if (nums.length === 1 && ![...name.matchAll(SIZE_RE)].length) {
+    const m = nums[0];
+    return { base: tidy(`${name.slice(0, m.index)} ${name.slice(m.index + m[0].length)}`), label: m[1] };
+  }
+
   const matches = [...name.matchAll(SIZE_RE)];
   if (matches.length !== 1) return null;
   const m = matches[0];
-  const letters = m[1].replace('М', 'M');
-  const label = m[2] ? `${letters} ${m[2].replace(',', '.')}` : letters;
+  const letters = m[1].replace('М', 'M') + (m[2] || '');
+  const label = m[3] ? `${letters} ${m[3].replace(',', '.')}` : letters;
   const base = tidy(`${name.slice(0, m.index)} ${name.slice(m.index + m[0].length)}`);
   return { base, label };
 }
@@ -100,7 +116,7 @@ function makeMeasureRe(units) {
   );
 }
 
-const TO_BASE = { 'кг': 1000, 'г': 1, 'л': 1000, 'мл': 1, 'шт': 1, 'м': 100, 'см': 1 };
+const TO_BASE = { 'кг': 1000, 'г': 1, 'л': 1000, 'мл': 1, 'шт': 1, 'м': 100, 'см': 1, 'мг': 1 };
 
 function makeMeasureSplitter(units) {
   const re = makeMeasureRe(units);
@@ -116,7 +132,8 @@ function makeMeasureSplitter(units) {
     }
     if (good.length !== 1) return null;
     const m = good[0];
-    const label = `${m[1].replace(/\s/g, '').replace('.', ',')} ${m[2]}`;
+    const unit = m[2] === 'L' ? 'л' : m[2];
+    const label = `${m[1].replace(/\s/g, '').replace('.', ',')} ${unit}`;
     const base = tidy(`${name.slice(0, m.index)} ${name.slice(m.index + m[0].length)}`);
     return { base, label };
   };
@@ -128,14 +145,42 @@ function measureValue(label) {
   return (m[1] ? parseInt(m[1], 10) : 1) * parseFloat(m[2].replace(',', '.')) * TO_BASE[m[3]];
 }
 
+// ─── Тип 5: вага тварини (ветпрепарати: "2-4 кг", "XS 2-3,5 кг") ──────────────
+
+const NUM = '\\d+(?:[.,]\\d+)?';
+const RANGE_RE = new RegExp(
+  `(?:(?<![${ALNUM}])(${SIZE})\\s+)?(?<![${ALNUM}.,])(${NUM})\\s?[-–]\\s?(${NUM})\\s?кг(?:\\s+(${SIZE})(?![${ALNUM}]))?(?![${ALNUM}])`,
+  'gu'
+);
+
+function splitPetWeight(product) {
+  const name = String(product.name || '');
+  const matches = [...name.matchAll(RANGE_RE)];
+  if (matches.length !== 1) return null;
+  const m = matches[0];
+  const fmt = v => v.replace('.', ',');
+  const size = (m[1] || m[4] || '').replace('М', 'M');
+  const range = `${fmt(m[2])}–${fmt(m[3])} кг`;
+  const label = size ? `${size} (${range})` : range;
+  const base = tidy(`${name.slice(0, m.index)} ${name.slice(m.index + m[0].length)}`);
+  return { base, label, from: parseFloat(m[2].replace(',', '.')) };
+}
+
+function petWeightValue(label) {
+  const m = label.match(/(\d+(?:,\d+)?)–/);
+  return m ? parseFloat(m[1].replace(',', '.')) : 0;
+}
+
 // ─── Опис типів варіантів ─────────────────────────────────────────────────────
 
 const DIMENSIONS = [
   { name: 'size',   split: splitSize,                         value: sizeSortValue, priceCheck: false },
   { name: 'weight', split: makeMeasureSplitter('кг|г'),     value: measureValue,  priceCheck: true },
-  { name: 'volume', split: makeMeasureSplitter('л|мл'),     value: measureValue,  priceCheck: true },
+  { name: 'volume', split: makeMeasureSplitter('л|мл|L'),   value: measureValue,  priceCheck: true },
   { name: 'count',  split: makeMeasureSplitter('шт'),         value: measureValue,  priceCheck: true },
   { name: 'length', split: makeMeasureSplitter('см|м'),       value: measureValue,  priceCheck: true },
+  { name: 'petweight', split: splitPetWeight,               value: petWeightValue, priceCheck: false },
+  { name: 'dose',   split: makeMeasureSplitter('мг'),         value: measureValue,  priceCheck: true },
 ];
 
 // ─── Групування ───────────────────────────────────────────────────────────────
@@ -185,21 +230,84 @@ function annotateColors(products, stats) {
   }
 
   const buckets = new Map();
+  const addTo = (key, entry) => {
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(entry);
+  };
+  const colorKey = (p, base) => `${p.category}|color|${normalizeKey(base)}`;
+  const isValid = list => {
+    const stems = new Set(list.map(c => c.stem));
+    return stems.size >= 2 && stems.size === list.length;
+  };
+
   for (const members of cards.values()) {
     const first = members[0];
     const name = first.baseName || first.name;
     const parts = splitColor(name);
     if (!parts || !parts.base) continue;
     // усі товари картки повинні мати один і той самий колір
-    const key = `${first.category}|color|${normalizeKey(parts.base)}`;
-    if (!buckets.has(key)) buckets.set(key, []);
-    buckets.get(key).push({ members, ...parts });
+    addTo(colorKey(first, parts.base), { members, ...parts });
+  }
+
+  // Окремий товар, у назві якого і колір, і розмір/вага ("Шлея ... XS3 рожевий"),
+  // коли цей колір є лише в одному розмірі. Без розміру його назва не збігається
+  // з іншими кольорами, тож пробуємо прибрати розмір і шукати картку ще раз.
+  for (const p of products) {
+    if (p.group) continue;
+    const direct = splitColor(p.name);
+    if (direct && direct.base && isValid(buckets.get(colorKey(p, direct.base)) || [])) continue;
+    for (const dim of DIMENSIONS) {
+      const sp = dim.split(p);
+      if (!sp || !sp.base) continue;
+      const cp = splitColor(sp.base);
+      if (!cp || !cp.base) continue;
+      const key = colorKey(p, cp.base);
+      if (direct && direct.base) {
+        const old = buckets.get(colorKey(p, direct.base));
+        const i = old ? old.findIndex(c => c.members[0] === p) : -1;
+        if (i !== -1) old.splice(i, 1);
+      }
+      addTo(key, { members: [p], ...cp, single: { dim, ...sp } });
+      break;
+    }
+  }
+
+  for (const [key, list] of buckets) {
+    // Кілька окремих товарів одного кольору з різними розмірами — одна група розмірів
+    const byStem = new Map();
+    for (const c of list) {
+      if (!byStem.has(c.stem)) byStem.set(c.stem, []);
+      byStem.get(c.stem).push(c);
+    }
+    const merged = [];
+    for (const same of byStem.values()) {
+      if (same.length === 1) { merged.push(same[0]); continue; }
+      const dims = new Set(same.map(c => c.single && c.single.dim.name));
+      const labels = new Set(same.map(c => c.single && c.single.label));
+      if (same.some(c => !c.single) || dims.size !== 1 || labels.size !== same.length) { merged.push(...same); continue; }
+      merged.push({ ...same[0], members: same.flatMap(c => c.members), singles: same });
+    }
+    list.splice(0, list.length, ...merged);
   }
 
   for (const [key, cardsInBucket] of buckets) {
-    const stems = new Set(cardsInBucket.map(c => c.stem));
-    if (stems.size < 2 || stems.size !== cardsInBucket.length) continue;
+    if (!isValid(cardsInBucket)) continue;
     for (const c of cardsInBucket) {
+      const singles = c.singles || (c.single ? [c] : []);
+      if (singles.length) {
+        const dim = singles[0].single.dim;
+        const sizeBase = singles[0].single.base;
+        const groupKey = `${singles[0].members[0].category}|${dim.name}|${normalizeKey(sizeBase)}`;
+        singles
+          .map(s => ({ p: s.members[0], label: s.single.label, order: dim.value(s.single.label) }))
+          .sort((a, b) => a.order - b.order)
+          .forEach((m, i) => {
+            m.p.group = groupKey;
+            m.p.size = m.label;
+            m.p.baseName = sizeBase;
+            m.p.sizeOrder = i;
+          });
+      }
       for (const p of c.members) {
         p.colorGroup = key;
         p.color = c.label;
