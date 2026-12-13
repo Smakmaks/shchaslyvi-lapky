@@ -53,7 +53,7 @@ function normalizeKey(s) {
   return s
     .toLowerCase()
     .replace(/\s*(["«»“”„])\s*/g, '$1') // "Альпаки "L і "Альпаки"S — одна модель
-    .replace(/[’ʼ`]/g, "'")                // мʼяка = м'яка
+    .replace(/['’ʼ`]/g, '')                 // мʼяка = м'яка = мяка
     .replace(/,/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
