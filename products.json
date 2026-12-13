@@ -49,7 +49,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/fb6583a65ce74f89b9eb290acf440655_default.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|курточка для собак waudog re-clothes двостороння з переробленого поліестеру бузковий",
+    "size": "XS 22",
+    "baseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру, , бузковий",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак waudog re-clothes двостороння з переробленого поліестеру",
+    "color": "Бузковий",
+    "colorBaseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру"
   },
   {
     "id": "68531554",
@@ -62,7 +69,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/5db50b1d169849dea3d5d2279b2e3ade_default.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|курточка для собак waudog re-clothes двостороння з переробленого поліестеру бордовий",
+    "size": "S 30",
+    "baseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру, , бордовий",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак waudog re-clothes двостороння з переробленого поліестеру",
+    "color": "Бордовий",
+    "colorBaseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру"
   },
   {
     "id": "68531556",
@@ -75,7 +89,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/0d1b1c374268421493d418ddb3c5d22c_default.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|курточка для собак waudog re-clothes двостороння з переробленого поліестеру теракотовий",
+    "size": "S 30",
+    "baseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру, , теракотовий",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак waudog re-clothes двостороння з переробленого поліестеру",
+    "color": "Теракотовий",
+    "colorBaseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру"
   },
   {
     "id": "68533241",
@@ -88,7 +109,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/ae41a82fa803421d91ede8a733410eb8_default.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|курточка для собак waudog re-clothes двостороння з переробленого поліестеру смарагдовий",
+    "size": "M 47",
+    "baseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру, , смарагдовий",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак waudog re-clothes двостороння з переробленого поліестеру",
+    "color": "Смарагдовий",
+    "colorBaseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру"
   },
   {
     "id": "68533235",
@@ -101,7 +129,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/76bbea3cd3674d41a28f9385f8d53f33_default.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|курточка для собак waudog re-clothes двостороння з переробленого поліестеру бузковий",
+    "size": "M 50",
+    "baseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру, , бузковий",
+    "sizeOrder": 1,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак waudog re-clothes двостороння з переробленого поліестеру",
+    "color": "Бузковий",
+    "colorBaseName": "Курточка для собак WAUDOG Re-clothes двостороння, з переробленого поліестеру"
   },
   {
     "id": "68845220",
@@ -205,7 +240,11 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/cada45b2ac754f19ae3333d0ba818291_default.jpeg",
-    "unit": 1
+    "unit": 1,
+    "group": "Smart Pets|size|жилет breeze",
+    "size": "M2",
+    "baseName": "Жилет Breeze",
+    "sizeOrder": 2
   },
   {
     "id": "64071030",
@@ -13853,9 +13892,9 @@
     "size": "L",
     "baseName": "Агризлі іграшка Пончик, колір коричневий",
     "sizeOrder": 0,
-    "colorGroup": "Іграшки|color|агризлі іграшка пончик колір",
+    "colorGroup": "Іграшки|color|агризлі іграшка пончик",
     "color": "Коричневий",
-    "colorBaseName": "Агризлі іграшка Пончик, колір"
+    "colorBaseName": "Агризлі іграшка Пончик"
   },
   {
     "id": "67249615",
@@ -13873,9 +13912,9 @@
     "size": "S",
     "baseName": "Агризлі іграшка Пончик, колір рожевий",
     "sizeOrder": 0,
-    "colorGroup": "Іграшки|color|агризлі іграшка пончик колір",
+    "colorGroup": "Іграшки|color|агризлі іграшка пончик",
     "color": "Рожевий",
-    "colorBaseName": "Агризлі іграшка Пончик, колір"
+    "colorBaseName": "Агризлі іграшка Пончик"
   },
   {
     "id": "68507234",
@@ -23164,7 +23203,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/452d290a51fa405e936d300005093f15_default.jpg",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|куртка airyvest чорна",
+    "size": "S 30",
+    "baseName": "Куртка Airyvest, чорна",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|куртка airyvest",
+    "color": "Чорна",
+    "colorBaseName": "Куртка Airyvest"
   },
   {
     "id": "67203526",
@@ -23177,7 +23223,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/8ee1007a9dcc46598c707de1d19dabd1_default.webp",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|куртка airyvest блакитна",
+    "size": "XS 30",
+    "baseName": "Куртка Airyvest блакитна",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|куртка airyvest",
+    "color": "Блакитна",
+    "colorBaseName": "Куртка Airyvest"
   },
   {
     "id": "67873059",
@@ -23390,7 +23443,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/f77304314a224bb0a2fd93e55dcd3698_default.webp",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|курточка двостороння airyvest помаранчево-чорна",
+    "size": "S 33",
+    "baseName": "Курточка двостороння Airyvest, помаранчево-чорна",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка двостороння airyvest",
+    "color": "Помаранчево-чорна",
+    "colorBaseName": "Курточка двостороння Airyvest"
   },
   {
     "id": "67202113",
@@ -23403,7 +23463,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/b3d9c4a9ebb34d6db116dc7b3e4de096_default.webp",
-    "unit": 1
+    "unit": 1,
+    "group": "Одяг та лежанки|size|курточка двостороння airyvest блакитно-чорна",
+    "size": "XS 28",
+    "baseName": "Курточка двостороння Airyvest, блакитно-чорна",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка двостороння airyvest",
+    "color": "Блакитно-чорна",
+    "colorBaseName": "Курточка двостороння Airyvest"
   },
   {
     "id": "68986711",
@@ -23430,9 +23497,13 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/81c1c0f15f9f40ef90aa73f38ec40b50_default.webp",
     "unit": 1,
-    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest s30",
+    "group": "Одяг та лежанки|size|курточка для собак airyvest помаранчевий",
+    "size": "S 30",
+    "baseName": "Курточка для собак AiryVest помаранчевий",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest",
     "color": "Помаранчевий",
-    "colorBaseName": "Курточка для собак AiryVest S30"
+    "colorBaseName": "Курточка для собак AiryVest"
   },
   {
     "id": "67804953",
@@ -23446,9 +23517,13 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/6527f16c415c489c8f26478dab96b492_default.jpg",
     "unit": 1,
-    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest s30",
+    "group": "Одяг та лежанки|size|курточка для собак airyvest салатовий",
+    "size": "S 30",
+    "baseName": "Курточка для собак AiryVest салатовий",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest",
     "color": "Салатовий",
-    "colorBaseName": "Курточка для собак AiryVest S30"
+    "colorBaseName": "Курточка для собак AiryVest"
   },
   {
     "id": "67804955",
@@ -23462,9 +23537,13 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/a859e31c41a24c0c88299bc807dd3be3_default.webp",
     "unit": 1,
-    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest s30",
+    "group": "Одяг та лежанки|size|курточка для собак airyvest фіолетовий",
+    "size": "S 30",
+    "baseName": "Курточка для собак AiryVest фіолетовий",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest",
     "color": "Фіолетовий",
-    "colorBaseName": "Курточка для собак AiryVest S30"
+    "colorBaseName": "Курточка для собак AiryVest"
   },
   {
     "id": "67804945",
@@ -23538,9 +23617,13 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/821bb770fbfe49d2bc1a888f04888cb6_default.webp",
     "unit": 1,
-    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest s38",
+    "group": "Одяг та лежанки|size|курточка для собак airyvest рожево-чорна",
+    "size": "S 38",
+    "baseName": "Курточка для собак AiryVest рожево-чорна",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest",
     "color": "Рожево-чорна",
-    "colorBaseName": "Курточка для собак AiryVest S38"
+    "colorBaseName": "Курточка для собак AiryVest"
   },
   {
     "id": "67804928",
@@ -23605,9 +23688,13 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/c6e37937bc234843a481e2a261ad6a8a_default.webp",
     "unit": 1,
-    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest s38",
+    "group": "Одяг та лежанки|size|курточка для собак airyvest червоно-чорна",
+    "size": "S 38",
+    "baseName": "Курточка для собак AiryVest червоно-чорна",
+    "sizeOrder": 0,
+    "colorGroup": "Одяг та лежанки|color|курточка для собак airyvest",
     "color": "Червоно-чорна",
-    "colorBaseName": "Курточка для собак AiryVest S38"
+    "colorBaseName": "Курточка для собак AiryVest"
   },
   {
     "id": "70371468",
@@ -28033,9 +28120,9 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/4965910688984d5a9e031d9ee3db2f08_default.webp",
     "unit": 1,
-    "colorGroup": "Амуніція|color|нашийник для котів шкіряний waucat glamour з qr паспортом без прикрас xxs ш 9 мм дов 22-30 см",
+    "colorGroup": "Амуніція|color|нашийник для котів шкіряний waucat glamour з qr паспортом без прикрас xxs ш 9 мм 22-30 см",
     "color": "Рожевий",
-    "colorBaseName": "Нашийник для котів шкіряний WAUCAT Glamour з QR паспортом, без прикрас, XXS, Ш 9 мм, Дов 22-30 см"
+    "colorBaseName": "Нашийник для котів шкіряний WAUCAT Glamour з QR паспортом, без прикрас, XXS, Ш 9 мм, 22-30 см"
   },
   {
     "id": "68720219",
@@ -28049,9 +28136,9 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/6df01f19be71469fab5c64d8052d2f3e_default.webp",
     "unit": 1,
-    "colorGroup": "Амуніція|color|нашийник для котів шкіряний waucat glamour з qr паспортом без прикрас xxs ш 9 мм дов 22-30 см",
+    "colorGroup": "Амуніція|color|нашийник для котів шкіряний waucat glamour з qr паспортом без прикрас xxs ш 9 мм 22-30 см",
     "color": "Фіолетовий",
-    "colorBaseName": "Нашийник для котів шкіряний WAUCAT Glamour з QR паспортом, без прикрас, XXS, Ш 9 мм, Дов 22-30 см"
+    "colorBaseName": "Нашийник для котів шкіряний WAUCAT Glamour з QR паспортом, без прикрас, XXS, Ш 9 мм, 22-30 см"
   },
   {
     "id": "63725423",
@@ -28130,9 +28217,9 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/c814290f9a734f88b0a696260bdbc155_default.jpg",
     "unit": 1,
-    "colorGroup": "Амуніція|color|нашийник для собак водостійкий waudog дов 25-35 см",
+    "colorGroup": "Амуніція|color|нашийник для собак водостійкий waudog 25-35 см",
     "color": "Блакитний",
-    "colorBaseName": "Нашийник для собак водостійкий Waudog дов 25-35 см"
+    "colorBaseName": "Нашийник для собак водостійкий Waudog 25-35 см"
   },
   {
     "id": "63725636",
@@ -28146,9 +28233,9 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/9816715f692f4b1f94100fc81f80c7ee_default.jpg",
     "unit": 1,
-    "colorGroup": "Амуніція|color|нашийник для собак водостійкий waudog дов 25-35 см",
+    "colorGroup": "Амуніція|color|нашийник для собак водостійкий waudog 25-35 см",
     "color": "Помаранчевий",
-    "colorBaseName": "Нашийник для собак водостійкий Waudog дов 25-35 см"
+    "colorBaseName": "Нашийник для собак водостійкий Waudog 25-35 см"
   },
   {
     "id": "68659018",
@@ -28162,9 +28249,9 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/909d238a924348fb9ef9d1065f4b1b08_default.jpg",
     "unit": 1,
-    "colorGroup": "Амуніція|color|нашийник для собак водостійкий waudog дов 25-35 см",
+    "colorGroup": "Амуніція|color|нашийник для собак водостійкий waudog 25-35 см",
     "color": "Салатовий",
-    "colorBaseName": "Нашийник для собак водостійкий Waudog дов 25-35 см"
+    "colorBaseName": "Нашийник для собак водостійкий Waudog 25-35 см"
   },
   {
     "id": "68986569",
@@ -28727,9 +28814,9 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/8b0635f84d824451b401db8d5fecbac7_default.jpg",
     "unit": 1,
-    "colorGroup": "Амуніція|color|нашийник для собак шкіряний waudog glamour з qr паспортом подвійний зі стразами s ш 15 мм дов 27-36 см",
+    "colorGroup": "Амуніція|color|нашийник для собак шкіряний waudog glamour з qr паспортом подвійний зі стразами s ш 15 мм 27-36 см",
     "color": "Рожевий",
-    "colorBaseName": "Нашийник для собак шкіряний WAUDOG Glamour з QR паспортом, подвійний зі стразами, S, Ш 15 мм, Дов 27-36 см"
+    "colorBaseName": "Нашийник для собак шкіряний WAUDOG Glamour з QR паспортом, подвійний зі стразами, S, Ш 15 мм, 27-36 см"
   },
   {
     "id": "68720096",
@@ -28743,9 +28830,9 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/b728a69d5cd04074946ffd0cbc52553a_default.jpg",
     "unit": 1,
-    "colorGroup": "Амуніція|color|нашийник для собак шкіряний waudog glamour з qr паспортом подвійний зі стразами s ш 15 мм дов 27-36 см",
+    "colorGroup": "Амуніція|color|нашийник для собак шкіряний waudog glamour з qr паспортом подвійний зі стразами s ш 15 мм 27-36 см",
     "color": "Червоний",
-    "colorBaseName": "Нашийник для собак шкіряний WAUDOG Glamour з QR паспортом, подвійний зі стразами, S, Ш 15 мм, Дов 27-36 см"
+    "colorBaseName": "Нашийник для собак шкіряний WAUDOG Glamour з QR паспортом, подвійний зі стразами, S, Ш 15 мм, 27-36 см"
   },
   {
     "id": "68719985",
@@ -30695,13 +30782,13 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/eb32949d2c4044d88b0de8ef8dfbef52_default.jpg",
     "unit": 1,
-    "group": "Амуніція|length|повідець для собак з відновленої бавовни waudog світовідбиваючий дов синій",
+    "group": "Амуніція|length|повідець для собак з відновленої бавовни waudog світовідбиваючий синій",
     "size": "200 см",
-    "baseName": "Повідець для собак з відновленої бавовни Waudog світовідбиваючий дов, синій",
+    "baseName": "Повідець для собак з відновленої бавовни Waudog світовідбиваючий, синій",
     "sizeOrder": 0,
-    "colorGroup": "Амуніція|color|повідець для собак з відновленої бавовни waudog світовідбиваючий дов",
+    "colorGroup": "Амуніція|color|повідець для собак з відновленої бавовни waudog світовідбиваючий",
     "color": "Синій",
-    "colorBaseName": "Повідець для собак з відновленої бавовни Waudog світовідбиваючий дов"
+    "colorBaseName": "Повідець для собак з відновленої бавовни Waudog світовідбиваючий"
   },
   {
     "id": "68661429",
@@ -30715,13 +30802,13 @@
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/9f009d3d179b41af935c7c4c2a8d0dfd_default.jpg",
     "unit": 1,
-    "group": "Амуніція|length|повідець для собак з відновленої бавовни waudog світовідбиваючий дов блакитний",
+    "group": "Амуніція|length|повідець для собак з відновленої бавовни waudog світовідбиваючий блакитний",
     "size": "300 см",
-    "baseName": "Повідець для собак з відновленої бавовни Waudog світовідбиваючий дов, блакитний",
+    "baseName": "Повідець для собак з відновленої бавовни Waudog світовідбиваючий, блакитний",
     "sizeOrder": 0,
-    "colorGroup": "Амуніція|color|повідець для собак з відновленої бавовни waudog світовідбиваючий дов",
+    "colorGroup": "Амуніція|color|повідець для собак з відновленої бавовни waudog світовідбиваючий",
     "color": "Блакитний",
-    "colorBaseName": "Повідець для собак з відновленої бавовни Waudog світовідбиваючий дов"
+    "colorBaseName": "Повідець для собак з відновленої бавовни Waudog світовідбиваючий"
   },
   {
     "id": "68986493",
@@ -37687,7 +37774,7 @@
     "group": "Амуніція|size|шлея м'яка airyvest one фіолетовий",
     "size": "S1",
     "baseName": "Шлея м'яка AiryVest ONE, фіолетовий",
-    "sizeOrder": 2,
+    "sizeOrder": 3,
     "colorGroup": "Амуніція|color|шлея м'яка airyvest one",
     "color": "Фіолетовий",
     "colorBaseName": "Шлея м'яка AiryVest ONE"
@@ -37783,7 +37870,14 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/794236f4b5754f0889abd2c8ed3f168e_default.webp",
-    "unit": 1
+    "unit": 1,
+    "group": "Амуніція|size|шлея м'яка airyvest one фіолетовий",
+    "size": "XS1",
+    "baseName": "Шлея м'яка AiryVest ONE, фіолетовий",
+    "sizeOrder": 0,
+    "colorGroup": "Амуніція|color|шлея м'яка airyvest one",
+    "color": "Фіолетовий",
+    "colorBaseName": "Шлея м'яка AiryVest ONE"
   },
   {
     "id": "68531482",
@@ -37860,7 +37954,7 @@
     "group": "Амуніція|size|шлея м'яка airyvest one фіолетовий",
     "size": "XS3",
     "baseName": "Шлея м'яка AiryVest ONE, фіолетовий",
-    "sizeOrder": 0,
+    "sizeOrder": 1,
     "colorGroup": "Амуніція|color|шлея м'яка airyvest one",
     "color": "Фіолетовий",
     "colorBaseName": "Шлея м'яка AiryVest ONE"
@@ -37920,7 +38014,7 @@
     "group": "Амуніція|size|шлея м'яка airyvest one фіолетовий",
     "size": "XS4",
     "baseName": "Шлея м'яка AiryVest ONE, фіолетовий",
-    "sizeOrder": 1,
+    "sizeOrder": 2,
     "colorGroup": "Амуніція|color|шлея м'яка airyvest one",
     "color": "Фіолетовий",
     "colorBaseName": "Шлея м'яка AiryVest ONE"

@@ -59,11 +59,28 @@ function normalizeKey(s) {
     .trim();
 }
 
+/**
+ * Назва для порівняння: без артикулу на початку ("190629 Курточка…", "8870-1081 Жилет…"),
+ * без вимірів одягу ("А 20-22, В 33-35, С 19-21 см") і без штрихкоду, приліпленого в кінці.
+ */
+function workName(product) {
+  return tidy(
+    String(product.name || '')
+      .replace(/^\d[\d\s-]{2,}\d\s+(?=[A-Za-zА-Яа-яІіЇїЄєҐґ])/u, '')
+      .replace(/,?\s*[АВСABC]\s?\d+(?:[.,]\d+)?\s?[-–]\s?\d+(?:[.,]\d+)?(?:\s?см)?(?![\d])/gu, '')
+      .replace(/(?<=[A-Za-zА-Яа-яІіЇїЄєҐґ])\d{8,14}$/u, '')
+  );
+}
+
+// Службові слова, що лишаються від вирізаного варіанту: "колір", "дов"
+const LEFTOVER_RE = new RegExp(`(?<![${ALNUM}])(?:колір|кольору|дов|довж|довжина)\\.?(?![${ALNUM}])`, 'giu');
+const dropLeftovers = s => tidy(s.replace(LEFTOVER_RE, ' ').replace(/,\s*,/g, ','));
+
 // ─── Тип 1: розмір одягу та амуніції ──────────────────────────────────────────
 
 const SIZE = '(?:XXS|XS-S|M-L|XS|2XL|3XL|4XL|XXL|XL|S|M|L|М)'; // остання М — кирилична
 const SIZE_RE = new RegExp(
-  `(?:(?:розмір|р\\.)\\s*)?(?<![${ALNUM}'’ʼ])(${SIZE})(\\d)?(?:\\s?(\\d{2}(?:[.,]\\d)?)(?![\\d.,]|\\s?[-–]\\s?\\d)(?:\\s?см)?)?(?![${ALNUM}])`,
+  `(?:(?:розмір|р\\.)\\s*)?(?<![${ALNUM}'’ʼ])(${SIZE})(\\d)?(?:\\s?(\\d{2}(?:[.,]\\d)?)(?!\\d|[.,]\\d|\\s?[-–]\\s?\\d)(?:\\s?см)?)?(?![${ALNUM}])`,
   'gu'
 );
 // Взуття: "розмір 1", "р. 3"
@@ -82,7 +99,7 @@ function sizeSortValue(label) {
 }
 
 function splitSize(product) {
-  const name = String(product.name || '');
+  const name = workName(product);
   const sku = String(product.sku || '');
 
   // Трикотаж/шапки: артикул виду "Y-398/3", назва закінчується на " 3"
@@ -121,7 +138,7 @@ const TO_BASE = { 'кг': 1000, 'г': 1, 'л': 1000, 'мл': 1, 'шт': 1, 'м':
 function makeMeasureSplitter(units) {
   const re = makeMeasureRe(units);
   return function splitMeasure(product) {
-    const name = String(product.name || '');
+    const name = workName(product);
     const good = [];
     for (const m of name.matchAll(re)) {
       const before = name.slice(0, m.index).trimEnd();
@@ -134,7 +151,7 @@ function makeMeasureSplitter(units) {
     const m = good[0];
     const unit = m[2] === 'L' ? 'л' : m[2];
     const label = `${m[1].replace(/\s/g, '').replace('.', ',')} ${unit}`;
-    const base = tidy(`${name.slice(0, m.index)} ${name.slice(m.index + m[0].length)}`);
+    const base = dropLeftovers(`${name.slice(0, m.index)} ${name.slice(m.index + m[0].length)}`);
     return { base, label };
   };
 }
@@ -154,7 +171,7 @@ const RANGE_RE = new RegExp(
 );
 
 function splitPetWeight(product) {
-  const name = String(product.name || '');
+  const name = workName(product);
   const matches = [...name.matchAll(RANGE_RE)];
   if (matches.length !== 1) return null;
   const m = matches[0];
@@ -196,7 +213,8 @@ const COLOR_WORD =
   'коралов(?:ий|а|е|і|ого|ої)|корич?нев(?:ий|а|е|і|ого|ої)|бордов(?:ий|а|е|і|ого|ої)|' +
   'малинов(?:ий|а|е|і|ого|ої)|кремов(?:ий|а|е|і|ого|ої)|персиков(?:ий|а|е|і|ого|ої)|' +
   'лавандов(?:ий|а|е|і|ого|ої)|оливков(?:ий|а|е|і|ого|ої)|пудров(?:ий|а|е|і|ого|ої)|' +
-  'графітов(?:ий|а|е|і|ого|ої)|срібляст(?:ий|а|е|і|ого|ої)|золотист(?:ий|а|е|і|ого|ої)|' +
+  'графітов(?:ий|а|е|і|ого|ої)|теракотов(?:ий|а|е|і|ого|ої)|смарагдов(?:ий|а|е|і|ого|ої)|лілов(?:ий|а|е|і|ого|ої)|гірчичн(?:ий|а|е|і|ого|ої)|' +
+  'срібляст(?:ий|а|е|і|ого|ої)|золотист(?:ий|а|е|і|ого|ої)|' +
   'м[\'’ʼ]?ятн(?:ий|а|е|і|ого|ої)|сін(?:ій|я|є|і)|син(?:ій|я|є|і)|сір(?:ий|а|е|і|ого|ої)|' +
   'беж(?:ев(?:ий|а|е|і|ого|ої))?|хакі|какао|лаванда|оливка|пудра|шоколад|карамель|гірчиця|мікс' +
   '))';
@@ -217,7 +235,7 @@ function splitColor(name) {
     base = `${base.slice(0, m.index)} ${base.slice(m.index + m[0].length)}`;
   }
   const first = matches[0][1];
-  return { base: tidy(base).replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim(), label: first[0].toUpperCase() + first.slice(1).toLowerCase(), stem: [...stems][0] };
+  return { base: dropLeftovers(base).replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim(), label: first[0].toUpperCase() + first.slice(1).toLowerCase(), stem: [...stems][0] };
 }
 
 function annotateColors(products, stats) {
@@ -242,7 +260,7 @@ function annotateColors(products, stats) {
 
   for (const members of cards.values()) {
     const first = members[0];
-    const name = first.baseName || first.name;
+    const name = first.baseName || workName(first);
     const parts = splitColor(name);
     if (!parts || !parts.base) continue;
     // усі товари картки повинні мати один і той самий колір
@@ -254,14 +272,16 @@ function annotateColors(products, stats) {
   // з іншими кольорами, тож пробуємо прибрати розмір і шукати картку ще раз.
   for (const p of products) {
     if (p.group) continue;
-    const direct = splitColor(p.name);
-    if (direct && direct.base && isValid(buckets.get(colorKey(p, direct.base)) || [])) continue;
+    const direct = splitColor(workName(p));
+    const directValid = direct && direct.base && isValid(buckets.get(colorKey(p, direct.base)) || []);
     for (const dim of DIMENSIONS) {
       const sp = dim.split(p);
       if (!sp || !sp.base) continue;
       const cp = splitColor(sp.base);
       if (!cp || !cp.base) continue;
       const key = colorKey(p, cp.base);
+      // Уже є картка кольорів без розміру — переходимо до ширшої, лише якщо вона існує
+      if (directValid && !(buckets.get(key) || []).length) break;
       if (direct && direct.base) {
         const old = buckets.get(colorKey(p, direct.base));
         const i = old ? old.findIndex(c => c.members[0] === p) : -1;
