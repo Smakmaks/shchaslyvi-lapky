@@ -1,0 +1,42 @@
+name: Supabase — не засинати
+
+# Безкоштовний проєкт Supabase стає на паузу після 7 днів без запитів.
+# Раз на день робимо один легкий запит до бази (функція public.ping()).
+# Адресу та публічний ключ беремо з config.js — секрети не потрібні.
+
+on:
+  schedule:
+    # Щодня о 03:23 UTC
+    - cron: "23 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Запит до Supabase
+        run: |
+          URL=$(grep -oE 'supabaseUrl:[[:space:]]*"[^"]*"' config.js | sed -E 's/.*"([^"]*)"/\1/')
+          KEY=$(grep -oE 'supabaseAnonKey:[[:space:]]*"[^"]*"' config.js | sed -E 's/.*"([^"]*)"/\1/')
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "::notice::Supabase ще не підключено в config.js — пропускаю."
+            exit 0
+          fi
+          CODE=$(curl -s -o /tmp/resp.txt -w '%{http_code}' --max-time 60 \
+            -X POST "$URL/rest/v1/rpc/ping" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            -H "Content-Type: application/json" -d '{}')
+          echo "HTTP $CODE: $(head -c 200 /tmp/resp.txt)"
+          if [ "$CODE" = "200" ]; then exit 0; fi
+          if [ "$CODE" = "404" ]; then
+            echo "::warning::Функції ping() немає в базі — запустіть оновлений supabase/schema.sql у SQL Editor. Запит до бази все одно зроблено."
+            exit 0
+          fi
+          echo "::error::Supabase не відповідає (HTTP $CODE). Можливо, проєкт уже на паузі — відкрийте dashboard і натисніть Resume project."
+          exit 1
