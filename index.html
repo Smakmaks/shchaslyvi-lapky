@@ -499,18 +499,18 @@
         <p class="sec-kicker fade-up">Каталог</p>
         <h2 id="catalog-cats-heading" class="sec-title fade-up">Магазин для котів і собак</h2>
         <div class="cat-grid">
-          <div class="cat-card featured fade-up"><span class="cat-emoji">👕</span><div class="cat-name">Одяг та лежанки</div><div class="cat-count">134 товари</div></div>
-          <div class="cat-card featured fade-up"><span class="cat-emoji">🦮</span><div class="cat-name">Амуніція</div><div class="cat-count">89 товарів</div></div>
-          <div class="cat-card fade-up"><span class="cat-emoji">🥣</span><div class="cat-name">Сухі корми</div><div class="cat-count">410 товарів</div></div>
-          <div class="cat-card fade-up"><span class="cat-emoji">🥫</span><div class="cat-name">Вологі корми</div><div class="cat-count">320 товарів</div></div>
-          <div class="cat-card fade-up"><span class="cat-emoji">🎾</span><div class="cat-name">Іграшки</div><div class="cat-count">112 товарів</div></div>
-          <div class="cat-card fade-up"><span class="cat-emoji">🍖</span><div class="cat-name">Ласощі</div><div class="cat-count">98 товарів</div></div>
+          <div class="cat-card featured fade-up" role="button" tabindex="0" data-filter="Одяг та лежанки"><span class="cat-emoji">👕</span><div class="cat-name">Одяг та лежанки</div><div class="cat-count">&nbsp;</div></div>
+          <div class="cat-card featured fade-up" role="button" tabindex="0" data-filter="Амуніція"><span class="cat-emoji">🦮</span><div class="cat-name">Амуніція</div><div class="cat-count">&nbsp;</div></div>
+          <div class="cat-card fade-up" role="button" tabindex="0" data-filter="@dry"><span class="cat-emoji">🥣</span><div class="cat-name">Сухі корми</div><div class="cat-count">&nbsp;</div></div>
+          <div class="cat-card fade-up" role="button" tabindex="0" data-filter="@wet"><span class="cat-emoji">🥫</span><div class="cat-name">Вологі корми</div><div class="cat-count">&nbsp;</div></div>
+          <div class="cat-card fade-up" role="button" tabindex="0" data-filter="Іграшки"><span class="cat-emoji">🎾</span><div class="cat-name">Іграшки</div><div class="cat-count">&nbsp;</div></div>
+          <div class="cat-card fade-up" role="button" tabindex="0" data-filter="@treats"><span class="cat-emoji">🍖</span><div class="cat-name">Ласощі</div><div class="cat-count">&nbsp;</div></div>
         </div>
       </div>
     </section>
 
     <!-- ═══ КАТАЛОГ ТОВАРІВ (динамічний) ═══ -->
-    <section class="catalog" aria-labelledby="catalog-heading">
+    <section class="catalog" id="products" aria-labelledby="catalog-heading">
       <div class="wrap">
         <div class="catalog-header">
           <div>
@@ -799,7 +799,7 @@
 
   <script src="config.js?v=5"></script>
   <script src="cart.js?v=1"></script>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 
   <script>
   /* ── ТЕМА ── */
@@ -882,18 +882,6 @@
   window.addEventListener('resize', updateCarousel);
   updateCarousel();
 
-  /* ── КАТЕГОРІЇ → ФІЛЬТР КАТАЛОГУ ── */
-  document.querySelectorAll('.cat-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const name = card.querySelector('.cat-name').textContent;
-      const sel = document.getElementById('category-filter');
-      if (sel) {
-        const opt = Array.from(sel.options).find(o => o.text === name);
-        if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event('change')); }
-      }
-      document.getElementById('catalog').scrollIntoView({behavior:'smooth', block:'start'});
-    });
-  });
   </script>
 </body>
 </html>

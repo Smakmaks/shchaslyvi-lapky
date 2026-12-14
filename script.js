@@ -457,6 +457,58 @@ function renderProducts() {
   renderPagination();
 }
 
+// ─── Групи для плиток категорій (сухі / вологі корми, ласощі) ───
+// У RO App корми лежать у категоріях-брендах (Royal canin, Brit care…),
+// тому «Сухі корми» й «Вологі корми» визначаємо за назвою товару.
+const GROUP_LABELS = { '@dry': 'Сухі корми', '@wet': 'Вологі корми', '@treats': 'Ласощі' };
+const TREATS_CATEGORY = 'Ласощі для котів і собак';
+const NON_FOOD_CATEGORIES = [
+  TREATS_CATEGORY, 'Іграшки', 'Догляд та гігієна', 'Амуніція', 'Одяг та лежанки',
+  'Вет препарати', 'Аксесуари', 'Наповнювачі для туалету', 'Папуги та гризуни',
+  'Драпаки', 'Переноски', 'Інше', 'Probioday', 'Smart Pets', 'Магазин', 'Запчастини', 'Під реалізацію'
+];
+const TREAT_RE    = /ласощ|смакол|соломк|напій|напiй|палички|sticks|cream spoon|снек|печиво|кістк|кiстк|жувальн|dental|дентал/i;
+const NOT_FOOD_RE = /шампун|паст[аи]|кондиціон|спрей|капл|таб|нашийн|повід|рулетк|жилет|взутт|миск|грашк|шлея|тримач|\d\s*(?:ml|мл)\b|лежак|переноск|пелюшк|пакет|вітамін|пробіот|fortiflora/i;
+const WET_RE      = /волог|консерв|\bконс\b|пауч|паштет|желе|соус|террін|terrine|\bwet\b|шматочк|рагу|\bмус\b|бульйон|суп|пюре/i;
+const DRY_RE      = /сух|\bdry\b|гранул/i;
+
+function weightKg(name) {
+  const m = name.match(/(\d+(?:[.,]\d+)?)\s*(кг|kg|грамм|грам|гр|г|g)(?![a-zа-яіїє])/i);
+  if (!m) return null;
+  const v = parseFloat(m[1].replace(',', '.'));
+  const u = m[2].toLowerCase();
+  if (u === 'кг' || u === 'kg') return v;
+  return v < 1 ? v : v / 1000; // «0,4 г» — описка, мається на увазі кг
+}
+
+// 'dry' | 'wet' | '' (не корм)
+function foodType(p) {
+  if (NON_FOOD_CATEGORIES.includes(p.category)) return '';
+  const n = p.name || '';
+  if (TREAT_RE.test(n) || NOT_FOOD_RE.test(n)) return '';
+  if (WET_RE.test(n)) return 'wet';
+  if (DRY_RE.test(n)) return 'dry';
+  const w = weightKg(n);
+  const forCats = /\bcat\b|кот|кіт|кошен|котя/i.test(n);
+  // дрібна фасовка в грамах — консерви/павучі; котячий сухий корм буває 300–400 г
+  if (w !== null && w <= 0.42 && !/кг|kg/i.test(n) && !(forCats && w >= 0.3)) return 'wet';
+  if (w !== null && w < 0.3) return 'wet';
+  return 'dry';
+}
+
+function isTreat(p) {
+  if (p.category === TREATS_CATEGORY) return true;
+  if (NON_FOOD_CATEGORIES.includes(p.category)) return false;
+  return TREAT_RE.test(p.name || '');
+}
+
+function matchesCategory(p, value) {
+  if (value === '@dry')    return p.foodType === 'dry';
+  if (value === '@wet')    return p.foodType === 'wet';
+  if (value === '@treats') return isTreat(p);
+  return p.category === value;
+}
+
 // ─── Фільтрація та сортування ────────────────────────
 function applyFilters() {
   let result = [...allProducts];
@@ -469,7 +521,7 @@ function applyFilters() {
 
   // Категорія
   if (selectedCategory) {
-    result = result.filter(p => p.category === selectedCategory);
+    result = result.filter(p => matchesCategory(p, selectedCategory));
   }
 
   // Сортування
@@ -503,12 +555,69 @@ function populateCategories() {
     return a.localeCompare(b, 'uk');
   });
 
+  // Зведені групи (як на плитках) — нагорі списку
+  for (const value of ['@dry', '@wet']) {
+    if (!allProducts.some(p => matchesCategory(p, value))) continue;
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = GROUP_LABELS[value];
+    $catFilter.appendChild(opt);
+  }
+
   for (const cat of cats) {
     const opt = document.createElement('option');
-    opt.value = cat;
+    // «Ласощі» показують і ласощі з категорій-брендів
+    opt.value = cat === TREATS_CATEGORY ? '@treats' : cat;
     opt.textContent = cat;
     $catFilter.appendChild(opt);
   }
+  if (!cats.includes(TREATS_CATEGORY) && allProducts.some(isTreat)) {
+    const opt = document.createElement('option');
+    opt.value = '@treats';
+    opt.textContent = GROUP_LABELS['@treats'];
+    $catFilter.appendChild(opt);
+  }
+}
+
+// ─── Плитки категорій над каталогом ──────────────────
+function pluralGoods(n) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'товар';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'товари';
+  return 'товарів';
+}
+
+function updateCategoryCards() {
+  document.querySelectorAll('.cat-card[data-filter]').forEach(card => {
+    const n = allProducts.filter(p => matchesCategory(p, card.dataset.filter)).length;
+    const el = card.querySelector('.cat-count');
+    if (el) el.textContent = `${n} ${pluralGoods(n)}`;
+  });
+}
+
+function selectCategory(value) {
+  if (![...$catFilter.options].some(o => o.value === value)) {
+    // каталог ще вантажиться — додамо тимчасовий варіант, щоб фільтр спрацював
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = GROUP_LABELS[value] || value;
+    $catFilter.appendChild(opt);
+  }
+  $catFilter.value = value;
+  selectedCategory = value;
+  if (allProducts.length) applyFilters();
+  const target = document.getElementById('products');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function initCategoryCards() {
+  document.querySelectorAll('.cat-card[data-filter]').forEach(card => {
+    const go = () => selectCategory(card.dataset.filter);
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
 }
 
 // ─── Показ / приховання стану ─────────────────────────
@@ -541,6 +650,7 @@ async function loadProducts() {
       ? data.filter(p => !hidden.includes(p.category))
       : data;
     allProducts = groupVariants(visibleProducts);
+    allProducts.forEach(p => { p.foodType = foodType(p); });
 
     if (allProducts.length === 0) {
       showState('empty');
@@ -549,7 +659,11 @@ async function loadProducts() {
 
     document.querySelectorAll('.js-product-count').forEach(el => { el.textContent = visibleProducts.length; });
 
+    const pending = selectedCategory;
+    $catFilter.querySelectorAll('option:not([value=""])').forEach(o => o.remove());
     populateCategories();
+    if (pending) $catFilter.value = pending;
+    updateCategoryCards();
     filteredProducts = [...allProducts];
 
     const urlSearch = new URLSearchParams(window.location.search).get('search');
@@ -816,6 +930,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { initAnnouncements(); } catch(e) { console.warn('initAnnouncements:', e); }
   try { initBanners(); } catch(e) { console.warn('initBanners:', e); }
   try { bindEvents(); } catch(e) { console.warn('bindEvents:', e); }
+  try { initCategoryCards(); } catch(e) { console.warn('initCategoryCards:', e); }
   try { initCart(); } catch(e) { console.warn('initCart:', e); }
   loadProducts();
 });
