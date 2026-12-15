@@ -505,6 +505,7 @@ function openPetDetail(id) {
   $('detail-notes').hidden = !pet.notes;
   $('detail-notes-text').textContent = pet.notes || '';
 
+  $('detail-catalog-btn').href = 'index.html?pet=' + encodeURIComponent(pet.id) + '#products';
   $('detail-tg-btn').href = tgLink(petTelegramText(pet));
   $('detail-tg-btn').hidden = !TG_USER;
 
@@ -1453,7 +1454,18 @@ $('themeBtn').addEventListener('click', () => {
   localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
 });
 
+/* Короткий список улюбленців для персонального каталогу на головній */
+function syncCatalogPets() {
+  try {
+    localStorage.setItem('pet_catalog_v1', JSON.stringify(pets.map(p => ({
+      id: p.id, name: p.name, species: p.species || '', birth: p.birth || '', age: p.age || '',
+      weight: p.weight || '', sterilized: p.sterilized || '', allergies: p.allergies || [], foodPref: p.foodPref || ''
+    }))));
+  } catch {}
+}
+
 function renderAll() {
+  syncCatalogPets();
   renderOverview();
   renderSubs();
   renderOrders();
@@ -1533,7 +1545,7 @@ $('auth-code').addEventListener('keydown', e => { if (e.key === 'Enter') verifyC
 $('auth-resend-btn').addEventListener('click', () => { $('auth-email').value = authEmail; sendCode(); });
 $('auth-back-btn').addEventListener('click', () => { authError(''); $('auth-step-code').hidden = true; $('auth-step-email').hidden = false; });
 $('logout-btn').addEventListener('click', async () => {
-  try { localStorage.removeItem(KEY_PROFILE); } catch {}
+  try { localStorage.removeItem(KEY_PROFILE); localStorage.removeItem('pet_catalog_v1'); localStorage.removeItem('pet_catalog_active'); } catch {}
   await Api.signOut();
   location.reload();
 });

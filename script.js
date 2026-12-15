@@ -17,6 +17,8 @@ let selectedCategory = '';
 let sortOrder = 'name';
 let currentPage = 1;
 let perPage = 20;
+let petList = [];          // улюбленці клієнта (з кабінету)
+let activePetId = '';      // для кого зараз підбираємо товари ('' — для всіх)
 
 // ─── Посилання на DOM ─────────────────────────────────
 const $grid         = document.getElementById('products-grid');
@@ -363,6 +365,23 @@ function renderCard(product) {
     });
   }
 
+  // Позначка персонального каталогу: підходить / ⚠️ може не підійти
+  const pm = product._pm;
+  const pet = activePet();
+  const note = clone.querySelector('.pet-note');
+  if (note && pm && pet) {
+    if (pm.warns.length) {
+      note.textContent = `⚠️ ${pet.name}: ${pm.warns.join(', ').toLowerCase()}`;
+      note.className = 'pet-note pet-note--warn';
+      note.hidden = false;
+      clone.querySelector('.product-card').classList.add('product-card--warn');
+    } else if (pm.fit) {
+      note.textContent = `✓ Підходить для ${petNameGen(pet)}`;
+      note.className = 'pet-note pet-note--ok';
+      note.hidden = false;
+    }
+  }
+
   renderSizes();
   refresh();
   return clone;
@@ -524,6 +543,17 @@ function applyFilters() {
     result = result.filter(p => matchesCategory(p, selectedCategory));
   }
 
+  // Персональний каталог: прибираємо товари для інших тварин
+  const pet = activePet();
+  if (pet && window.PetMatch) {
+    for (const p of allProducts) {
+      p._pm = PetMatch.check(p, pet, p.foodType || (isTreat(p) ? 'treat' : ''));
+    }
+    result = result.filter(p => !p._pm.hide);
+  } else {
+    allProducts.forEach(p => { p._pm = null; });
+  }
+
   // Сортування
   if (sortOrder === 'price-asc') {
     result.sort((a, b) => (a.price || 0) - (b.price || 0));
@@ -532,6 +562,13 @@ function applyFilters() {
   } else {
     result.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'uk'));
   }
+
+  // Підходящі — першими, несумісні (⚠️) — у кінці
+  if (pet) {
+    const tier = p => (p._pm.warns.length ? 2 : p._pm.fit ? 0 : 1);
+    result.sort((a, b) => tier(a) - tier(b) || (sortOrder === 'name' ? b._pm.score - a._pm.score : 0));
+  }
+  updatePetHint(result);
 
   filteredProducts = result;
   currentPage = 1;
@@ -618,6 +655,160 @@ function initCategoryCards() {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
     });
   });
+}
+
+// ─── Персональний каталог під улюбленця ───────────────
+// Список улюбленців кабінет зберігає в localStorage (pet_catalog_v1).
+// Якщо клієнт увійшов в акаунт — підтягуємо свіжий список із сервера.
+const PET_KEY = 'pet_catalog_v1';
+const PET_ACTIVE_KEY = 'pet_catalog_active';
+const PET_EMOJI = { cat: '🐱', dog: '🐶', rabbit: '🐰', rodent: '🐹', bird: '🦜', fish: '🐠', other: '🐾' };
+const $petBar   = document.getElementById('pet-bar');
+const $petChips = document.getElementById('pet-bar-chips');
+const $petHint  = document.getElementById('pet-bar-hint');
+
+function readJSON(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; }
+}
+
+function activePet() {
+  return activePetId ? petList.find(p => p.id === activePetId) || null : null;
+}
+
+// «для Мурки», «для Рекса» — проста евристика родового відмінка
+function petNameGen(pet) {
+  const n = pet.name || '';
+  if (/[аяь]$/i.test(n) && !/ія$/i.test(n)) return n.replace(/а$/i, 'и').replace(/я$/i, 'і').replace(/ь$/i, 'я');
+  if (/ія$/i.test(n)) return n.replace(/ія$/i, 'ії');
+  if (/[бвгґджзклмнпрстфхцчшщ]$/i.test(n)) return n + 'а';
+  return n;
+}
+
+function loadPetList() {
+  let list = readJSON(PET_KEY, null);
+  if (!Array.isArray(list)) list = readJSON('cabinet_pets_v2', []);   // кабінет без акаунта
+  petList = (Array.isArray(list) ? list : []).filter(p => p && p.id && p.name);
+}
+
+function setActivePet(id, scroll) {
+  activePetId = id && petList.some(p => p.id === id) ? id : '';
+  try { localStorage.setItem(PET_ACTIVE_KEY, activePetId); } catch {}
+  renderPetBar();
+  if (allProducts.length) applyFilters();
+  if (scroll) {
+    const target = $petBar || document.getElementById('products');
+    if (target) {
+      const header = document.querySelector('header');
+      const offset = (header ? header.getBoundingClientRect().height : 64) + 16;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+    }
+  }
+}
+
+function renderPetBar() {
+  if (!$petBar) return;
+  $petBar.hidden = false;
+  $petChips.replaceChildren();
+  const label = document.createElement('span');
+  label.className = 'pet-bar__label';
+  label.textContent = '✨ Підібрати для:';
+  $petChips.appendChild(label);
+
+  if (!petList.length) {
+    $petChips.hidden = true;
+    $petHint.innerHTML = '✨ <strong>Персональний каталог.</strong> Додайте улюбленця в кабінеті (вид, вік, алергії) — і тут залишаться лише товари для нього, підходящі першими, а несумісні будуть позначені ⚠️. <a href="cabinet.html#new-pet">Додати улюбленця →</a>';
+    return;
+  }
+  $petChips.hidden = false;
+  const chip = (text, id) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'size-chip';
+    b.textContent = text;
+    b.setAttribute('aria-pressed', String(activePetId === id));
+    b.addEventListener('click', () => setActivePet(id, false));
+    $petChips.appendChild(b);
+  };
+  chip('Усі товари', '');
+  petList.forEach(p => chip(`${PET_EMOJI[p.species] || '🐾'} ${p.name}`, p.id));
+  updatePetHint();
+}
+
+function updatePetHint(result) {
+  if (!$petHint || !petList.length) return;
+  const pet = activePet();
+  if (!pet) {
+    $petHint.textContent = 'Оберіть улюбленця — покажемо товари саме для нього: підходящі першими, несумісні позначимо ⚠️.';
+    return;
+  }
+  const list = result || filteredProducts;
+  const warn = list.filter(p => p._pm && p._pm.warns.length).length;
+  const fit = list.filter(p => p._pm && p._pm.fit && !p._pm.warns.length).length;
+  const bits = [];
+  if (!pet.species) bits.push('вкажіть вид тварини в кабінеті, щоб прибрати зайві товари');
+  if (fit) bits.push(`${fit} точно для ${petNameGen(pet)} — нагорі`);
+  if (warn) bits.push(`${warn} з ⚠️ — можуть не підійти (алергія, вік або розмір), вони в кінці`);
+  $petHint.replaceChildren();
+  const strong = document.createElement('strong');
+  strong.textContent = `Каталог для ${petNameGen(pet)}. `;
+  $petHint.appendChild(strong);
+  $petHint.appendChild(document.createTextNode(bits.length ? bits.join('; ') + '. ' : ''));
+  const a = document.createElement('a');
+  a.href = 'cabinet.html#pets';
+  a.textContent = 'Змінити профіль';
+  $petHint.appendChild(a);
+}
+
+// Свіжий список улюбленців із сервера (лише якщо клієнт уже входив на цьому пристрої)
+function refreshPetsFromServer() {
+  const cfg = ((window.SHOP_CONFIG || {}).backend) || {};
+  if (!cfg.supabaseUrl || !localStorage.getItem('shl-auth')) return;
+  const s = document.createElement('script');
+  s.src = 'api.js?v=3';
+  s.onload = async () => {
+    try {
+      if (!window.Api || !Api.enabled) return;
+      const session = await Api.session();
+      if (!session) return;
+      const pets = await Api.myPets(session.user.id);
+      const snap = pets.map(petSnapshot);
+      localStorage.setItem(PET_KEY, JSON.stringify(snap));
+      const before = JSON.stringify(petList);
+      petList = snap;
+      if (JSON.stringify(petList) === before) return;
+      if (activePetId && !petList.some(p => p.id === activePetId)) activePetId = '';
+      renderPetBar();
+      if (allProducts.length) applyFilters();
+    } catch (e) { console.warn('pets:', e); }
+  };
+  document.head.appendChild(s);
+}
+
+function petSnapshot(p) {
+  return {
+    id: p.id, name: p.name, species: p.species || '', birth: p.birth || '', age: p.age || '',
+    weight: p.weight || '', sterilized: p.sterilized || '', allergies: p.allergies || [], foodPref: p.foodPref || ''
+  };
+}
+
+function initPetCatalog() {
+  loadPetList();
+  const urlPet = new URLSearchParams(location.search).get('pet');
+  const saved = localStorage.getItem(PET_ACTIVE_KEY) || '';
+  activePetId = urlPet === 'first' ? (petList[0] || {}).id || '' : (urlPet || saved);
+  if (!petList.some(p => p.id === activePetId)) activePetId = '';
+  renderPetBar();
+
+  // Крок 02 «Персональний каталог» у блоці «Профіль улюбленця»
+  document.querySelectorAll('[data-pet-catalog]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!petList.length) { location.href = 'cabinet.html#new-pet'; return; }
+      setActivePet(activePetId || petList[0].id, true);
+    });
+  });
+  refreshPetsFromServer();
 }
 
 // ─── Показ / приховання стану ─────────────────────────
@@ -735,6 +926,7 @@ function bindEvents() {
     selectedCategory = '';
     sortOrder = 'name';
     $searchClear.hidden = true;
+    setActivePet('', false);
     applyFilters();
   });
 
@@ -778,7 +970,7 @@ function bindEvents() {
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
-      if (href === '#') return;
+      if (href === '#' || link.hasAttribute('data-pet-catalog')) return;
       const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
@@ -931,6 +1123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { initBanners(); } catch(e) { console.warn('initBanners:', e); }
   try { bindEvents(); } catch(e) { console.warn('bindEvents:', e); }
   try { initCategoryCards(); } catch(e) { console.warn('initCategoryCards:', e); }
+  try { initPetCatalog(); } catch(e) { console.warn('initPetCatalog:', e); }
   try { initCart(); } catch(e) { console.warn('initCart:', e); }
   loadProducts();
 });

@@ -523,6 +523,11 @@
           </div>
         </div>
 
+        <div class="pet-bar" id="pet-bar" aria-label="Персональний каталог" hidden>
+          <div class="pet-bar__row" id="pet-bar-chips"></div>
+          <p class="pet-bar__hint" id="pet-bar-hint"></p>
+        </div>
+
         <div class="catalog-controls">
           <div class="search-wrap">
             <label for="search-input" class="sr-only">Пошук товарів</label>
@@ -589,7 +594,7 @@
           <p class="sec-sub fade-up">Один раз заповнюєш картку тварини — і каталог підлаштовується під неї. Несумісні товари позначаються, підходящі — виходять першими.</p>
           <div class="pet-steps">
             <a class="pet-step fade-up" href="cabinet.html#new-pet"><div class="step-icon">📋</div><div><div class="step-num">01</div><div class="step-title2">Картка тварини</div><div class="step-desc">Ім'я, порода, вік, алергії — одна форма на 2 хвилини.</div></div><span class="step-go" aria-hidden="true">→</span></a>
-            <a class="pet-step fade-up" href="cabinet.html#pets"><div class="step-icon">✨</div><div><div class="step-num">02</div><div class="step-title2">Персональний каталог</div><div class="step-desc">Товари відфільтровані під тварину. Несумісні — позначені ⚠️.</div></div><span class="step-go" aria-hidden="true">→</span></a>
+            <a class="pet-step fade-up" href="#products" data-pet-catalog><div class="step-icon">✨</div><div><div class="step-num">02</div><div class="step-title2">Персональний каталог</div><div class="step-desc">Товари відфільтровані під тварину. Несумісні — позначені ⚠️.</div></div><span class="step-go" aria-hidden="true">→</span></a>
             <a class="pet-step fade-up" href="cabinet.html#new-sub"><div class="step-icon">🔔</div><div><div class="step-num">03</div><div class="step-title2">Нагадування у Telegram</div><div class="step-desc">"Корм закінчується", "час на дорослий корм", "пора щеплення".</div></div><span class="step-go" aria-hidden="true">→</span></a>
             <a class="pet-step fade-up" href="cabinet.html#pets"><div class="step-icon">🐾</div><div><div class="step-num">04</div><div class="step-title2">Кілька тварин</div><div class="step-desc">Котик і собака в одному акаунті — окремі профілі, один кошик.</div></div><span class="step-go" aria-hidden="true">→</span></a>
           </div>
@@ -763,6 +768,7 @@
       <div class="product-body">
         <p class="product-category"></p>
         <h3 class="product-name"></h3>
+        <p class="pet-note" hidden></p>
         <div class="product-colors" role="group" aria-label="Колір" hidden></div>
         <div class="product-sizes" role="group" aria-label="Розмір" hidden></div>
         <p class="product-desc"></p>
@@ -803,7 +809,8 @@
 
   <script src="config.js?v=5"></script>
   <script src="cart.js?v=1"></script>
-  <script src="script.js?v=12"></script>
+  <script src="pet-match.js?v=1"></script>
+  <script src="script.js?v=13"></script>
 
   <script>
   /* ── ТЕМА ── */
