@@ -176,7 +176,11 @@
   .pet-section{padding-block:80px;border-bottom:1px solid var(--border)}
   .pet-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
   .pet-steps{display:flex;flex-direction:column;margin-top:32px}
-  .pet-step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:.2s}
+  .pet-step{display:flex;align-items:flex-start;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:.2s;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .pet-step>div:nth-child(2){flex:1;min-width:0}
+  .step-go{align-self:center;font-size:18px;color:var(--fg2);transition:.2s}
+  .pet-step:hover .step-go,.pet-step:focus-visible .step-go{color:var(--lime);transform:translateX(3px)}
+  .pet-step:hover .step-title2{color:var(--lime)}
   .pet-step:last-child{border-bottom:none}
   .pet-step:hover .step-icon{background:color-mix(in srgb,var(--lime) 12%,transparent);border-color:color-mix(in srgb,var(--lime) 30%,transparent)}
   .step-icon{width:44px;height:44px;border-radius:12px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;transition:.2s}
@@ -584,10 +588,10 @@
           <h2 id="pet-heading" class="sec-title fade-up" style="margin-bottom:14px">Профіль улюбленця</h2>
           <p class="sec-sub fade-up">Один раз заповнюєш картку тварини — і каталог підлаштовується під неї. Несумісні товари позначаються, підходящі — виходять першими.</p>
           <div class="pet-steps">
-            <div class="pet-step fade-up"><div class="step-icon">📋</div><div><div class="step-num">01</div><div class="step-title2">Картка тварини</div><div class="step-desc">Ім'я, порода, вік, алергії — одна форма на 2 хвилини.</div></div></div>
-            <div class="pet-step fade-up"><div class="step-icon">✨</div><div><div class="step-num">02</div><div class="step-title2">Персональний каталог</div><div class="step-desc">Товари відфільтровані під тварину. Несумісні — позначені ⚠️.</div></div></div>
-            <div class="pet-step fade-up"><div class="step-icon">🔔</div><div><div class="step-num">03</div><div class="step-title2">Нагадування у Telegram</div><div class="step-desc">"Корм закінчується", "час на дорослий корм", "пора щеплення".</div></div></div>
-            <div class="pet-step fade-up"><div class="step-icon">🐾</div><div><div class="step-num">04</div><div class="step-title2">Кілька тварин</div><div class="step-desc">Котик і собака в одному акаунті — окремі профілі, один кошик.</div></div></div>
+            <a class="pet-step fade-up" href="cabinet.html#new-pet"><div class="step-icon">📋</div><div><div class="step-num">01</div><div class="step-title2">Картка тварини</div><div class="step-desc">Ім'я, порода, вік, алергії — одна форма на 2 хвилини.</div></div><span class="step-go" aria-hidden="true">→</span></a>
+            <a class="pet-step fade-up" href="cabinet.html#pets"><div class="step-icon">✨</div><div><div class="step-num">02</div><div class="step-title2">Персональний каталог</div><div class="step-desc">Товари відфільтровані під тварину. Несумісні — позначені ⚠️.</div></div><span class="step-go" aria-hidden="true">→</span></a>
+            <a class="pet-step fade-up" href="cabinet.html#new-sub"><div class="step-icon">🔔</div><div><div class="step-num">03</div><div class="step-title2">Нагадування у Telegram</div><div class="step-desc">"Корм закінчується", "час на дорослий корм", "пора щеплення".</div></div><span class="step-go" aria-hidden="true">→</span></a>
+            <a class="pet-step fade-up" href="cabinet.html#pets"><div class="step-icon">🐾</div><div><div class="step-num">04</div><div class="step-title2">Кілька тварин</div><div class="step-desc">Котик і собака в одному акаунті — окремі профілі, один кошик.</div></div><span class="step-go" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="pet-demo fade-up">

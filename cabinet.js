@@ -1636,11 +1636,14 @@ async function start() {
   }
 }
 
-/* Хеш: #pets, #subs, #orders, #profile, #new-sub (з головної сторінки) */
+/* Хеш: #pets, #subs, #orders, #profile, #new-sub, #new-pet (з головної сторінки) */
 function initFromHash() {
   const h = location.hash.replace('#', '');
   if ($('cabinet-main').hidden) return;
-  if (h === 'new-sub') {
+  if (h === 'new-pet') {
+    switchTab('pets');
+    openPetForm(null);
+  } else if (h === 'new-sub') {
     switchTab('subs');
     if (pets.length) openSubEditor(null);
     else { switchTab('pets'); openPetForm(null); showToast('Спершу розкажіть про улюбленця — і оформимо автодоставку'); }
