@@ -131,6 +131,12 @@ window.Api = (function () {
       const created = await q(sb.from('profiles').insert({ id: user.id, email: user.email }).select());
       return map.rowToProfile(created[0]);
     },
+    /* Лише улюбленці (для персонального каталогу на головній) */
+    async myPets(userId) {
+      await ready;
+      const rows = await q(sb.from('pets').select('id,name,species,birth,age_text,weight,sterilized,allergies,food_pref').eq('owner_id', userId).order('created_at'));
+      return rows.map(map.rowToPet);
+    },
     async loadMine(userId) {
       const [pets, subs, orders] = await Promise.all([
         q(sb.from('pets').select('*').eq('owner_id', userId).order('created_at')),

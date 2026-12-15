@@ -339,3 +339,19 @@ img { max-width:100%; height:auto; display:block; }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after { animation-duration:.01ms !important;transition-duration:.01ms !important; }
 }
+
+/* ─── ПЕРСОНАЛЬНИЙ КАТАЛОГ (під улюбленця) ───────────── */
+.pet-bar { display:flex;flex-direction:column;gap:10px;padding:14px 16px;margin-bottom:16px;
+  border:1px solid var(--border);border-radius:16px;background:var(--card); }
+.pet-bar[hidden] { display:none; }
+.pet-bar__row { display:flex;flex-wrap:wrap;align-items:center;gap:8px; }
+.pet-bar__label { font-size:13px;font-weight:700;color:var(--fg);margin-right:4px; }
+.pet-bar .size-chip { font-size:13px;padding:8px 14px;min-height:36px; }
+.pet-bar__hint { font-size:13px;color:var(--fg2);line-height:1.5;margin:0; }
+.pet-bar__hint a { color:var(--lime);font-weight:600;text-decoration:underline; }
+.pet-bar__hint strong { color:var(--fg); }
+.pet-note { font-size:12px;font-weight:600;line-height:1.4;padding:6px 10px;border-radius:10px;margin:2px 0 0; }
+.pet-note[hidden] { display:none; }
+.pet-note--ok   { background:color-mix(in srgb,var(--lime) 12%,transparent);color:var(--lime); }
+.pet-note--warn { background:color-mix(in srgb,#E08080 14%,transparent);color:#E08080; }
+.product-card--warn { opacity:.82; }
