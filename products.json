@@ -8487,6 +8487,19 @@
     "unit": 1
   },
   {
+    "id": "70726041",
+    "sku": "1173",
+    "name": "Pro plan Fortiflora пробіотик для котів 7*1г",
+    "category": "Вет препарати",
+    "price": 35,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
+    "unit": 1
+  },
+  {
     "id": "64073987",
     "sku": "40794",
     "name": "Pro Plan Fortiflora пробіотік для котів 30*1 г",
@@ -8513,11 +8526,24 @@
     "unit": 1
   },
   {
+    "id": "70725990",
+    "sku": "6930",
+    "name": "Pro Plan H/A small&mini суха дієта для собак при харчової алергії 1,4 кг",
+    "category": "Pro plan",
+    "price": 595,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
+    "unit": 1
+  },
+  {
     "id": "67967073",
     "sku": "4869",
     "name": "Pro plan medium puppy chicken 3кг",
     "category": "Pro plan",
-    "price": 925,
+    "price": 835,
     "currency": "грн",
     "description": "",
     "stock": 0,
@@ -8816,7 +8842,7 @@
     "sku": "0808",
     "name": "Pro plan сухой корм для собак міні лосось та рис 700 грамм",
     "category": "Pro plan",
-    "price": 255,
+    "price": 275,
     "currency": "грн",
     "description": "",
     "stock": 0,
@@ -15682,7 +15708,7 @@
     "sku": "20203",
     "name": "Грудка качина -500 гр для домашніх тварин Вет Био",
     "category": "Ласощі для котів і собак",
-    "price": 130,
+    "price": 115,
     "currency": "грн",
     "description": "",
     "stock": 0,
@@ -15701,6 +15727,19 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/b6d7b719288c4c6cb95edf02fc5a5824_default.jpeg",
+    "unit": 1
+  },
+  {
+    "id": "70726653",
+    "sku": "6368",
+    "name": "Дентал Пет спрей -50 мл догляд за ротовою порожниною для котів та собак",
+    "category": "Догляд та гігієна",
+    "price": 225,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
     "unit": 1
   },
   {
@@ -15906,12 +15945,25 @@
     "sku": "001015",
     "name": "Добавука в воду Tropiclean Fresh -473 мл,для собак",
     "category": "Догляд та гігієна",
-    "price": 645,
+    "price": 665,
     "currency": "грн",
     "description": "",
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/4ca188572c5b4394816eeb1041bdb343_default.png",
+    "unit": 1
+  },
+  {
+    "id": "70710293",
+    "sku": "2325",
+    "name": "Донат різдвяний 1 шт",
+    "category": "Ласощі для котів і собак",
+    "price": 95,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
     "unit": 1
   },
   {
@@ -23143,6 +23195,19 @@
     "unit": 1
   },
   {
+    "id": "70709057",
+    "sku": "",
+    "name": "Крем-бальзам для лап Smartic 50 ml",
+    "category": "Догляд та гігієна",
+    "price": 155,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
+    "unit": 1
+  },
+  {
     "id": "67020014",
     "sku": "71521",
     "name": "Крем-пюре Wanpy качка з гарбузом для котів 90 г",
@@ -23192,6 +23257,19 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/bd910b8683e8412ba723459708e83dcf_default.webp",
+    "unit": 1
+  },
+  {
+    "id": "70710274",
+    "sku": "2324",
+    "name": "Кукі різдвяні для собак 1 шт",
+    "category": "Ласощі для котів і собак",
+    "price": 85,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
     "unit": 1
   },
   {
@@ -30287,6 +30365,19 @@
     "unit": 1
   },
   {
+    "id": "70726607",
+    "sku": "10164",
+    "name": "Пелюшки щоденні 60*60 10 шт в упаковці Smartic",
+    "category": "1st Choice",
+    "price": 175,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
+    "unit": 1
+  },
+  {
     "id": "64040001",
     "sku": "RB 51",
     "name": "Пеніс бичий сушений 250 грамм",
@@ -33212,7 +33303,7 @@
     "sku": "10024340",
     "name": "Сімпаріка Тріо таблетки для собак 20-40 кг",
     "category": "Вет препарати",
-    "price": 637,
+    "price": 689,
     "currency": "грн",
     "description": "",
     "stock": 0,
