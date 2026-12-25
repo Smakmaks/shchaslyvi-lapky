@@ -3679,7 +3679,7 @@
     "description": "",
     "stock": 0,
     "availability": "preorder",
-    "image": "images/product-placeholder.jpg",
+    "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/08cb2695b588415daf5575f4d697f91c_default.webp",
     "unit": 1
   },
   {
@@ -5240,7 +5240,7 @@
     "description": "",
     "stock": 0,
     "availability": "preorder",
-    "image": "images/product-placeholder.jpg",
+    "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/ba63c13e25254b0f9b8fe73aafb96ae1_default.webp",
     "unit": 1
   },
   {
@@ -33539,6 +33539,19 @@
     "unit": 1
   },
   {
+    "id": "70952626",
+    "sku": "1600",
+    "name": "Спрей Dermabona для ротової порожнини Probioday 100 мл",
+    "category": "Probioday",
+    "price": 315,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/4398272d3b624a24a33550a5f7158eca_default.webp",
+    "unit": 1
+  },
+  {
     "id": "60396329",
     "sku": "С3052060",
     "name": "Спрей Gills для легкого розчісування 150 мл",
@@ -38445,7 +38458,7 @@
     "sku": "RB 70",
     "name": "Яловичина сушена 250 грамм",
     "category": "Ласощі для котів і собак",
-    "price": 195,
+    "price": 225,
     "currency": "грн",
     "description": "",
     "stock": 0,
