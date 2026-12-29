@@ -1193,6 +1193,19 @@
     "sizeOrder": 1
   },
   {
+    "id": "71472019",
+    "sku": "69198",
+    "name": "Baskerville драпка для котів Котор Хмара L",
+    "category": "Драпаки",
+    "price": 1275,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
+    "unit": 1
+  },
+  {
     "id": "64037907",
     "sku": "69259",
     "name": "Baskerville Дряпка для котів Акваріум",
@@ -7118,7 +7131,7 @@
     "sku": "47230",
     "name": "NP SC RED COAT GRAIN FREE ADULT salmon MINI BREED 1.5 КГ",
     "category": "Nature Protection",
-    "price": 995,
+    "price": 1050,
     "currency": "грн",
     "description": "",
     "stock": 0,
@@ -7131,7 +7144,7 @@
     "sku": "70012",
     "name": "NP SC Topper in gravy white dog adult all breed tuna and sea bass 70 g",
     "category": "Nature Protection",
-    "price": 75,
+    "price": 79,
     "currency": "грн",
     "description": "",
     "stock": 0,
@@ -7325,7 +7338,7 @@
     "id": "68938492",
     "sku": "70012",
     "name": "NP Topper in gravy white dog adult all small bread with tuna and sea bass 70 грамм",
-    "category": "Ласощі для котів і собак",
+    "category": "Nature Protection",
     "price": 73,
     "currency": "грн",
     "description": "",
@@ -16336,6 +16349,19 @@
     "unit": 1
   },
   {
+    "id": "71475205",
+    "sku": "210010",
+    "name": "Дряпка з картонною вставкою, з мʼячиком і котячою мятою, для котів.",
+    "category": "Іграшки",
+    "price": 995,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
+    "unit": 1
+  },
+  {
     "id": "68765404",
     "sku": "",
     "name": "ЕКСКЛЮЖН Кет Стерил Біф 1,5 кг. - 1 шт",
@@ -19328,6 +19354,19 @@
     "stock": 0,
     "availability": "preorder",
     "image": "https://store.roapp.io/media/company-assets/200695/warehouse-product/00056ae746234c18a6cd1cfdd1098ef9_default.png",
+    "unit": 1
+  },
+  {
+    "id": "71475249",
+    "sku": "10604",
+    "name": "Іграшка пластикова \"Tricky\"см. Інтерактивна, два мʼяча. Для котів. TM \"Georplast\"",
+    "category": "Іграшки",
+    "price": 455,
+    "currency": "грн",
+    "description": "",
+    "stock": 0,
+    "availability": "preorder",
+    "image": "images/product-placeholder.jpg",
     "unit": 1
   },
   {
